@@ -702,8 +702,11 @@ TAGGING RULES:
     # Spark is a reasoning model: its thinking consumes tokens from the
     # same max_tokens budget. 3000 was fine for Claude (no thinking),
     # but it starved Spark, which came back Dec 10 with no text at all
-    # (run #174). 8000 leaves room for thinking AND the post, and costs
-    # only a few cents per post at most.
+    # (run #174). Raising the cap to 8000 alone did not help either:
+    # run #175 showed Spark thinking through the whole 8000-token
+    # budget (stop_reason=max_tokens, only redacted_thinking blocks)
+    # and never writing a word. So the thinking budget is capped
+    # explicitly at 2000, leaving ~6000 tokens for the post itself.
     client = anthropic.Anthropic(
         base_url="https://api.meta.ai",
         auth_token=os.environ["MODEL_API_KEY"],
@@ -712,6 +715,7 @@ TAGGING RULES:
     for attempt in (1, 2):
         msg = client.messages.create(
             model="muse-spark-1.3", max_tokens=8000,
+            thinking={"type": "enabled", "budget_tokens": 2000},
             messages=[{"role": "user", "content": prompt}]
         )
         # Model API answers start with a redacted_thinking block; read the
