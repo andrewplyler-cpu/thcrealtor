@@ -705,8 +705,14 @@ TAGGING RULES:
     # (run #174). Raising the cap to 8000 alone did not help either:
     # run #175 showed Spark thinking through the whole 8000-token
     # budget (stop_reason=max_tokens, only redacted_thinking blocks)
-    # and never writing a word. So the thinking budget is capped
-    # explicitly at 2000, leaving ~6000 tokens for the post itself.
+    # and never writing a word. A thinking budget did not help either
+    # (run #176): Meta's docs say budget_tokens on the Messages API is
+    # "accepted for compatibility but not translated into an effort
+    # value". The real depth control is output_config.effort, and
+    # Spark's default effort is "high". A blog post needs only light
+    # reasoning, so effort is set to "low" (passed via extra_body,
+    # since it is a Meta extension the Anthropic SDK does not model).
+    # "none" is not an option: Spark returns HTTP 400 for it.
     client = anthropic.Anthropic(
         base_url="https://api.meta.ai",
         auth_token=os.environ["MODEL_API_KEY"],
@@ -715,7 +721,8 @@ TAGGING RULES:
     for attempt in (1, 2):
         msg = client.messages.create(
             model="muse-spark-1.3", max_tokens=8000,
-            thinking={"type": "enabled", "budget_tokens": 2000},
+            thinking={"type": "adaptive"},
+            extra_body={"output_config": {"effort": "low"}},
             messages=[{"role": "user", "content": prompt}]
         )
         # Model API answers start with a redacted_thinking block; read the
