@@ -699,18 +699,36 @@ TAGGING RULES:
 
     # Generation runs on Muse Spark via Meta Model API, which speaks the
     # Anthropic Messages API: same SDK, different base URL and key.
+    # Spark is a reasoning model: its thinking consumes tokens from the
+    # same max_tokens budget. 3000 was fine for Claude (no thinking),
+    # but it starved Spark, which came back Dec 10 with no text at all
+    # (run #174). 8000 leaves room for thinking AND the post, and costs
+    # only a few cents per post at most.
     client = anthropic.Anthropic(
         base_url="https://api.meta.ai",
         auth_token=os.environ["MODEL_API_KEY"],
     )
-    msg    = client.messages.create(
-        model="muse-spark-1.3", max_tokens=3000,
-        messages=[{"role":"user","content":prompt}]
-    )
-    # Model API answers start with a redacted_thinking block; read the
-    # first real text block instead of indexing content[0].
-    text_blocks = [b.text for b in msg.content if getattr(b, "type", "") == "text"]
-    raw = (text_blocks[0] if text_blocks else "").strip()
+    raw = ""
+    for attempt in (1, 2):
+        msg = client.messages.create(
+            model="muse-spark-1.3", max_tokens=8000,
+            messages=[{"role": "user", "content": prompt}]
+        )
+        # Model API answers start with a redacted_thinking block; read the
+        # first real text block instead of indexing content[0].
+        text_blocks = [b.text for b in msg.content if getattr(b, "type", "") == "text"]
+        raw = (text_blocks[0] if text_blocks else "").strip()
+        if raw:
+            break
+        print(f"  ⚠️  Attempt {attempt}: model returned no text "
+              f"(stop_reason={getattr(msg, 'stop_reason', '?')}, "
+              f"blocks={[getattr(b, 'type', '?') for b in msg.content]}) — retrying...")
+    if not raw:
+        raise RuntimeError(
+            "Model API returned no text after 2 attempts; "
+            f"last stop_reason={getattr(msg, 'stop_reason', '?')}, "
+            f"blocks={[getattr(b, 'type', '?') for b in msg.content]}"
+        )
     raw = re.sub(r'```json\s*','',raw)
     raw = re.sub(r'```\s*','',raw)
     raw = re.sub(r'\s*```$','',raw)
