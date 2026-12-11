@@ -1,3 +1,26 @@
 [build]
   functions = "netlify/functions"
 
+[[redirects]]
+  from = "/homes-for-sale-search"
+  to = "https://www.blueridgerealty.net/homes-for-sale-search/?utm_source=plyler.realtor&utm_medium=referral&utm_campaign=search-properties"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/homes-for-sale-search/"
+  to = "https://www.blueridgerealty.net/homes-for-sale-search/?utm_source=plyler.realtor&utm_medium=referral&utm_campaign=search-properties"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/search-properties"
+  to = "https://www.blueridgerealty.net/homes-for-sale-search/?utm_source=plyler.realtor&utm_medium=referral&utm_campaign=search-properties"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/search-properties/"
+  to = "https://www.blueridgerealty.net/homes-for-sale-search/?utm_source=plyler.realtor&utm_medium=referral&utm_campaign=search-properties"
+  status = 301
+  force = true

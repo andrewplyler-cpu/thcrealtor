@@ -17,12 +17,12 @@ from pathlib import Path
 # ── Configuration ──────────────────────────────────────────────────────────────
 SITE_NAME        = "The High Country Realtor"
 SITE_URL         = "https://plyler.realtor"
-AUTHOR_NAME      = "Andrew Plyler, REALTOR\u00ae"
+AUTHOR_NAME      = "Andrew Plyler"
 AUTHOR_TITLE     = "Broker \u00b7 Blue Ridge Realty & Investments \u00b7 Boone, NC"
 AUTHOR_PHONE     = "(770) 639-1233"
 AUTHOR_PHONE_RAW = "+17706391233"
 AUTHOR_EMAIL     = "aplyler@brri.net"
-AUTHOR_BRAND_URL = "https://plyler.realtor"
+AUTHOR_BRAND_URL = "https://plyler.realtor/about"
 
 BLOG_DIR         = Path("blog")
 BLOG_INDEX_ROOT  = Path("blog.html")       # root-level blog listing (blog.html)
