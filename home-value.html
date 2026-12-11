@@ -115,37 +115,92 @@
 <main id="main">
 
   <section class="page-hero">
-    <p class="section-label">Free Tool · Planning Range Only</p>
+    <p class="section-label">Free Estimate · Prepared Personally</p>
     <h1>High Country Home Value Estimator</h1>
-    <p>A quick way to get an approximate value range for a home in Boone, Blowing Rock, Banner Elk, Beech Mountain, Valle Crucis, or anywhere across Watauga, Avery, and Ashe counties. Useful for planning &mdash; not a substitute for an appraisal or a full CMA.</p>
+    <p>Tell me about the property and I will send a considered estimate based on recent High Country sales. Boone, Blowing Rock, Banner Elk, Beech Mountain, Valle Crucis, and anywhere across Watauga, Avery, and Ashe counties. Useful for planning, and not a substitute for an appraisal.</p>
   </section>
 
   <section class="section">
     <div class="container-narrow">
 
       <p style="font-size:var(--text-sm); color:var(--color-text-muted); margin-bottom:var(--space-8); padding:var(--space-4) var(--space-5); background:var(--color-surface-offset); border-radius:var(--radius-md); border-left:3px solid var(--color-accent);">
-        <strong>What this is:</strong> a fast, automated estimator that returns an approximate planning range based on the inputs you provide. It is <em>not</em> a licensed appraisal, a comparative market analysis (CMA), or a guarantee of sale price. Mountain properties &mdash; with their views, slope, road access, well/septic, elevation, and STR potential &mdash; vary widely from one ridge to the next, and no automated tool can fully account for that. For a real number tied to your specific property, <a href="/contact">reach out for a free, no-pressure CMA</a>.
-      </p>
+        <strong>What this is:</strong> a personal estimate, not an instant algorithm. I look at recent sales near your property and the things that move mountain prices, like views, slope, road access, well and septic, elevation, and short-term rental potential. It is <em>not</em> a licensed appraisal or a guarantee of sale price. For a fuller analysis tied to your specific property, <a href="/contact">reach out for a free, no-pressure CMA</a>.</p>
 
-      <div class="card" style="text-align:center; padding:var(--space-10) var(--space-6); margin-bottom:var(--space-12);">
-        <p class="section-label" style="margin-bottom:var(--space-4);">Try the Estimator</p>
-        <h2 style="font-family:var(--font-display); font-size:var(--text-2xl); margin-bottom:var(--space-4); line-height:1.25;">Get a planning range in about a minute.</h2>
-        <p style="color:var(--color-text-muted); max-width:54ch; margin:0 auto var(--space-8); line-height:1.7;">Enter a few details about the property &mdash; town or county, approximate square footage, beds and baths, lot size, and a couple of mountain-specific factors like elevation and view. The tool returns a low-to-high planning range you can use as a starting point.</p>
-        <div style="display:flex; flex-wrap:wrap; gap:var(--space-3); justify-content:center; margin-bottom:var(--space-6);">
-          <a href="https://www.perplexity.ai/computer/a/high-country-home-value-estima-c2QkhRCCQ0CEaHHmg3l9bA"
-             class="btn btn-primary"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="Open the High Country Home Value Estimator in a new tab">
-            Launch the Estimator &rarr;
-          </a>
-          <a href="/contact" class="btn btn-outline">Request a Full CMA</a>
+      <div class="card" style="padding:var(--space-8); margin-bottom:var(--space-12);">
+        <p class="section-label" style="margin-bottom:var(--space-4);">Request Your Estimate</p>
+        <h2 style="font-family:var(--font-display); font-size:var(--text-2xl); margin-bottom:var(--space-4); line-height:1.25;">Where is the property?</h2>
+        <p style="color:var(--color-text-muted); max-width:60ch; margin-bottom:var(--space-6); line-height:1.7;">Send the address and a few details. I will pull recent comparable sales and reply personally with a considered estimate. No spam, no obligation.</p>
+        <form name="home-value" method="POST" netlify netlify-honeypot="bot-field" id="homeValueForm">
+          <input type="hidden" name="form-name" value="home-value">
+          <p style="display:none;" aria-hidden="true"><label>Leave this blank <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="form-group">
+            <label for="hv-address">Property Address</label>
+            <input type="text" id="hv-address" name="property_address" class="form-control" required placeholder="Street address, town, NC" autocomplete="street-address">
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+            <div class="form-group">
+              <label for="hv-name">Your Name</label>
+              <input type="text" id="hv-name" name="name" class="form-control" required placeholder="Your full name" autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label for="hv-email">Email</label>
+              <input type="email" id="hv-email" name="email" class="form-control" required placeholder="you@example.com" autocomplete="email">
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+            <div class="form-group">
+              <label for="hv-phone">Phone <span style="color: var(--color-text-faint);">(optional)</span></label>
+              <input type="tel" id="hv-phone" name="phone" class="form-control" placeholder="(555) 123-4567" autocomplete="tel">
+            </div>
+            <div class="form-group">
+              <label for="hv-timeline">Timeline <span style="color: var(--color-text-faint);">(optional)</span></label>
+              <select id="hv-timeline" name="timeline" class="form-control">
+                <option value="">Select one...</option>
+                <option value="Just curious">Just curious</option>
+                <option value="Selling in the next 3 months">Selling in the next 3 months</option>
+                <option value="Selling in 3 to 12 months">Selling in 3 to 12 months</option>
+                <option value="A year or more out">A year or more out</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="hv-notes">Anything I should know? <span style="color: var(--color-text-faint);">(optional)</span></label>
+            <textarea id="hv-notes" name="notes" class="form-control" placeholder="Beds, baths, acreage, views, rental history, recent updates..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" id="homeValueSubmit" style="margin-top: var(--space-2);">Send My Estimate Request</button>
+          <p id="homeValueError" style="display:none; color:#B3261E; font-size: var(--text-sm); margin-top: var(--space-3);">Something went wrong sending your request. Please call or text me at <a href="tel:+17706391233">(770) 639-1233</a> or email <a href="mailto:aplyler@brri.net">aplyler@brri.net</a>.</p>
+        </form>
+        <div id="homeValueSuccess" style="display:none;" role="status">
+          <h3 style="font-family: var(--font-display); font-size: var(--text-lg); font-weight: 600; margin-bottom: var(--space-2);">Request received. Thank you.</h3>
+          <p style="color: var(--color-text-muted); font-size: var(--text-sm); line-height: 1.7;">I will review recent sales near your property and reply personally. Need me faster? Call or text <a href="tel:+17706391233">(770) 639-1233</a> or <a href="/contact">contact me directly</a>.</p>
         </div>
-        <p style="font-size:var(--text-xs); color:var(--color-text-muted); max-width:60ch; margin:0 auto;">Opens in a new tab. The estimator is hosted as a small web app and runs in your browser.</p>
+        <p style="font-size:var(--text-xs); color:var(--color-text-muted); margin-top:var(--space-4);">Prefer to talk it through? Call or text <a href="tel:+17706391233">(770) 639-1233</a>.</p>
+        <script>
+        (function(){
+          var form=document.getElementById('homeValueForm');
+          form.addEventListener('submit',function(e){
+            e.preventDefault();
+            var btn=document.getElementById('homeValueSubmit');
+            btn.disabled=true; btn.textContent='Sending...';
+            document.getElementById('homeValueError').style.display='none';
+            var body=new URLSearchParams(new FormData(form));
+            fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()})
+              .then(function(r){
+                if(!r.ok)throw new Error('submit failed');
+                form.style.display='none';
+                document.getElementById('homeValueSuccess').style.display='block';
+              })
+              .catch(function(){
+                btn.disabled=false; btn.textContent='Send My Estimate Request';
+                document.getElementById('homeValueError').style.display='block';
+              });
+          });
+        })();
+        </script>
       </div>
 
       <h2 class="section-title" style="font-size:var(--text-xl); margin-bottom:var(--space-2);">How to read the number</h2>
-      <p style="color:var(--color-text-muted); margin-bottom:var(--space-6); line-height:1.7;">The estimator returns a <strong>range</strong>, not a single price. Treat the low end as a conservative starting point and the high end as what a well-prepared, well-marketed listing might reach in favorable conditions. Where your property actually lands inside that range &mdash; or above or below it &mdash; depends on factors no automated tool can see from the outside.</p>
+      <p style="color:var(--color-text-muted); margin-bottom:var(--space-6); line-height:1.7;">My estimate gives you a <strong>range</strong>, not a single price. Treat the low end as a conservative starting point and the high end as what a well-prepared, well-marketed listing might reach in favorable conditions. Where your property actually lands inside that range &mdash; or above or below it &mdash; depends on factors that are hard to see from public records alone.</p>
 
       <div class="grid-2" style="margin-bottom:var(--space-12);">
         <div class="card">
@@ -172,8 +227,8 @@
         </div>
       </div>
 
-      <h2 class="section-title" style="font-size:var(--text-xl); margin-bottom:var(--space-2);">What the tool can&rsquo;t see</h2>
-      <p style="color:var(--color-text-muted); margin-bottom:var(--space-6); line-height:1.7;">A few of the things that move High Country prices the most just don&rsquo;t show up in public records. A view that opens up after the leaves fall. A neighbor&rsquo;s shared driveway agreement that&rsquo;s been honored on a handshake for thirty years. Whether the road into the development is plowed by the county or by the HOA. Whether the town allows the use you have in mind. These are the things a local agent walks through with you in person &mdash; and they&rsquo;re the difference between a planning range and a real listing price.</p>
+      <h2 class="section-title" style="font-size:var(--text-xl); margin-bottom:var(--space-2);">What public records can&rsquo;t see</h2>
+      <p style="color:var(--color-text-muted); margin-bottom:var(--space-6); line-height:1.7;">A few of the things that move High Country prices the most just don&rsquo;t show up in public records. A view that opens up after the leaves fall. A neighbor&rsquo;s shared driveway agreement that&rsquo;s been honored on a handshake for thirty years. Whether the road into the development is plowed by the county or by the HOA. Whether the town allows the use you have in mind. These are the things a local agent walks through with you in person &mdash; and they&rsquo;re the difference between a planning estimate and a real listing price.</p>
 
       <div class="card" style="margin-bottom:var(--space-12);">
         <h3 style="font-family:var(--font-display); font-size:var(--text-base); font-weight:600; margin-bottom:var(--space-3);">Want a real number for your property?</h3>
@@ -185,27 +240,27 @@
 
       <details style="border:1px solid var(--color-border); border-radius:var(--radius-md); padding:var(--space-4) var(--space-5); margin-bottom:var(--space-3);">
         <summary style="font-weight:600; cursor:pointer;">Is this an appraisal?</summary>
-        <p style="font-size:var(--text-sm); color:var(--color-text-muted); margin-top:var(--space-3); line-height:1.7;">No. An appraisal is a regulated valuation prepared by a licensed appraiser, typically for a lender. This estimator is a planning tool only. If you need an appraisal &mdash; for a refinance, an estate, or a divorce settlement &mdash; I can refer you to local appraisers who know the High Country.</p>
+        <p style="font-size:var(--text-sm); color:var(--color-text-muted); margin-top:var(--space-3); line-height:1.7;">No. An appraisal is a regulated valuation prepared by a licensed appraiser, typically for a lender. This estimate is for planning only. If you need an appraisal &mdash; for a refinance, an estate, or a divorce settlement &mdash; I can refer you to local appraisers who know the High Country.</p>
       </details>
 
       <details style="border:1px solid var(--color-border); border-radius:var(--radius-md); padding:var(--space-4) var(--space-5); margin-bottom:var(--space-3);">
         <summary style="font-weight:600; cursor:pointer;">Is this a CMA?</summary>
-        <p style="font-size:var(--text-sm); color:var(--color-text-muted); margin-top:var(--space-3); line-height:1.7;">No. A comparative market analysis is something I prepare by hand, pulling actual MLS sales near your property, adjusting for differences, and considering current market conditions. CMAs are free, take a day or two, and are a much better basis for pricing a listing than any automated estimator.</p>
+        <p style="font-size:var(--text-sm); color:var(--color-text-muted); margin-top:var(--space-3); line-height:1.7;">No. A comparative market analysis is something I prepare by hand, pulling actual MLS sales near your property, adjusting for differences, and considering current market conditions. CMAs are free, take a day or two, and are a much better basis for pricing a listing than a quick estimate.</p>
       </details>
 
       <details style="border:1px solid var(--color-border); border-radius:var(--radius-md); padding:var(--space-4) var(--space-5); margin-bottom:var(--space-3);">
         <summary style="font-weight:600; cursor:pointer;">Why is the range so wide?</summary>
-        <p style="font-size:var(--text-sm); color:var(--color-text-muted); margin-top:var(--space-3); line-height:1.7;">High Country properties span an enormous range of conditions in a small geographic area. Two cabins on adjacent lots can differ by hundreds of thousands of dollars based on view, slope, access, and finishes. A wide range reflects honest uncertainty &mdash; a narrow range from an automated tool would be false precision.</p>
+        <p style="font-size:var(--text-sm); color:var(--color-text-muted); margin-top:var(--space-3); line-height:1.7;">High Country properties span an enormous range of conditions in a small geographic area. Two cabins on adjacent lots can differ by hundreds of thousands of dollars based on view, slope, access, and finishes. A wide range reflects honest uncertainty &mdash; a narrow range without seeing the property would be false precision.</p>
       </details>
 
       <details style="border:1px solid var(--color-border); border-radius:var(--radius-md); padding:var(--space-4) var(--space-5); margin-bottom:var(--space-3);">
-        <summary style="font-weight:600; cursor:pointer;">Does the estimator cover land or raw lots?</summary>
-        <p style="font-size:var(--text-sm); color:var(--color-text-muted); margin-top:var(--space-3); line-height:1.7;">The tool is built for existing homes. Land valuation in the mountains is its own discipline &mdash; perc tests, road access, slope, water, and zoning all matter more than they do for a finished home. For land, <a href="/contact">get in touch</a> and I&rsquo;ll walk you through what the lot is realistically worth.</p>
+        <summary style="font-weight:600; cursor:pointer;">Does this cover land or raw lots?</summary>
+        <p style="font-size:var(--text-sm); color:var(--color-text-muted); margin-top:var(--space-3); line-height:1.7;">This estimate is meant for existing homes. Land valuation in the mountains is its own discipline &mdash; perc tests, road access, slope, water, and zoning all matter more than they do for a finished home. For land, <a href="/contact">get in touch</a> and I&rsquo;ll walk you through what the lot is realistically worth.</p>
       </details>
 
       <details style="border:1px solid var(--color-border); border-radius:var(--radius-md); padding:var(--space-4) var(--space-5); margin-bottom:var(--space-3);">
         <summary style="font-weight:600; cursor:pointer;">What if my home is in Ashe County or somewhere outside the main towns?</summary>
-        <p style="font-size:var(--text-sm); color:var(--color-text-muted); margin-top:var(--space-3); line-height:1.7;">The estimator covers Watauga, Avery, and Ashe counties &mdash; including West Jefferson, Lansing, Foscoe, Seven Devils, Linville, Sugar Mountain, and the unincorporated areas in between. If you&rsquo;re on the edge of the region or in a small pocket with very few comparable sales, the range will be wider. A CMA is the better path in that case.</p>
+        <p style="font-size:var(--text-sm); color:var(--color-text-muted); margin-top:var(--space-3); line-height:1.7;">I cover Watauga, Avery, and Ashe counties &mdash; including West Jefferson, Lansing, Foscoe, Seven Devils, Linville, Sugar Mountain, and the unincorporated areas in between. If you&rsquo;re on the edge of the region or in a small pocket with very few comparable sales, the range will be wider. A CMA is the better path in that case.</p>
       </details>
 
     </div>
@@ -214,7 +269,7 @@
   <!-- CTA BANNER -->
   <section class="cta-banner">
     <h2>Curious what your home is really worth?</h2>
-    <p>The estimator is a fast first look. For a real number on your specific property &mdash; with comps, condition adjustments, and current market velocity &mdash; I&rsquo;ll prepare a free CMA. No pressure, no obligation.</p>
+    <p>An estimate is a good first look. For a real number on your specific property &mdash; with comps, condition adjustments, and current market velocity &mdash; I&rsquo;ll prepare a free CMA. No pressure, no obligation.</p>
     <a href="/contact" class="btn btn-accent">Request a Free CMA</a>
   </section>
 
