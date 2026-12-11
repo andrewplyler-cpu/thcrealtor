@@ -471,10 +471,8 @@
 })();
 </script>
 
-<!-- ── GUIDE POPUP v2 ── Netlify Forms · Cookie Memory · Turnstile · Footer Banner ── -->
+<!-- ── GUIDE POPUP v2 ── Netlify Forms · Cookie Memory · Honeypot · Footer Banner ── -->
 <style>
-/* ── CLOUDFLARE TURNSTILE SIZING ── */
-.cf-turnstile { margin: 0.85rem 0 0.25rem; }
 
 /* ── OVERLAY ── */
 .gp-overlay{position:fixed;inset:0;background:rgba(30,20,20,.78);backdrop-filter:blur(4px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .3s ease}
@@ -561,9 +559,6 @@
 .gp-footer-banner button:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.6)}
 </style>
 
-<!-- Cloudflare Turnstile script -->
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-
 <!-- ── FOOTER BANNER (shown to returning visitors) ── -->
 <div class="gp-footer-banner" id="gpFooterBanner">
   <span>📋 More High Country guides available — free from Andrew Plyler, REALTOR®</span>
@@ -627,6 +622,7 @@
         <input type="hidden" name="phone"      id="hPhone"/>
         <input type="hidden" name="guides"     id="hGuides"/>
         <input type="hidden" name="page_url"   id="hPage"/>
+        <input type="hidden" name="gp_website" id="hHoneypot"/>
       </form>
 
       <!-- Visible fields -->
@@ -656,10 +652,6 @@
       <div class="gp-hp" aria-hidden="true">
         <label>Leave this blank <input type="text" name="gp_website" id="gpHoneypot" tabindex="-1" autocomplete="off"/></label>
       </div>
-
-      <!-- Cloudflare Turnstile widget -->
-      <div class="cf-turnstile" data-sitekey="0x4AAAAAAA4mHMfkDlEsVjEy" data-theme="light"></div>
-      <p style="font-size:.65rem;color:#8C7B6B;margin-top:.25rem;">Spam protection by Cloudflare</p>
 
       <div class="gp-subrow">
         <button class="gp-btn" id="gpSubmit" onclick="gpSubmit()">Send Me the Guide →</button>
@@ -827,11 +819,6 @@
     var phone=document.getElementById('gpPhone').value.trim();
     var guides=[..._gpSel];
 
-    // Get Turnstile token
-    var turnstileToken='';
-    var tsInput=document.querySelector('[name="cf-turnstile-response"]');
-    if(tsInput)turnstileToken=tsInput.value;
-
     // Submit to Netlify Forms via fetch
     var body=new URLSearchParams({
       'form-name':'guide-leads',
@@ -841,7 +828,7 @@
       'phone':phone,
       'guides':guides.join(', '),
       'page_url':window.location.href,
-      'cf-turnstile-response':turnstileToken
+      'gp_website':document.getElementById('gpHoneypot').value
     });
 
     fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()})
