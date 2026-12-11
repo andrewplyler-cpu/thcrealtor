@@ -10,6 +10,7 @@ Styles match the live site exactly — links base.css + style.css, same as all o
 """
 
 import os, json, re, anthropic
+from html import escape as html_escape
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -322,6 +323,58 @@ def load_weekend_events():
         if friday <= d <= sunday:
             in_window.append(e)
     return in_window
+
+def weekend_events_list_html(events):
+    """Scannable events-and-locations list for the top of Friday posts.
+
+    Andrew asked Dec 11, 2026 for the events and locations up top so
+    readers can see them right away, with the blog narrative below.
+    Built in code from the verified JSON so dates, times, venues, and
+    prices are exact, never model paraphrase.
+    """
+    if not events:
+        return ""
+    ordered = sorted(events, key=lambda e: e.get("date", ""))
+    parts = ["<h2>This Weekend at a Glance</h2>"]
+    current_day = None
+    for e in ordered:
+        day_label = e.get("day", "")
+        try:
+            d = date.fromisoformat(e.get("date", ""))
+            day_label = f"{d.strftime('%A, %B')} {d.day}"
+        except ValueError:
+            pass
+        if day_label != current_day:
+            if current_day is not None:
+                parts.append("</ul>")
+            parts.append(f"<p><strong>{html_escape(day_label)}</strong></p>")
+            parts.append("<ul>")
+            current_day = day_label
+        name = html_escape(e.get("name", ""))
+        url = (e.get("url") or "").strip()
+        if url.startswith("http"):
+            name = f'<a href="{html_escape(url, quote=True)}">{name}</a>'
+        venue = (e.get("venue") or "").strip()
+        location = (e.get("location") or "").strip()
+        where = venue
+        if location:
+            if venue and venue.lower() in location.lower():
+                where = location
+            elif location.lower() not in venue.lower():
+                where = f"{venue}, {location}" if venue else location
+        details = ", ".join(
+            x for x in [(e.get("time") or "").strip(), where] if x
+        )
+        price = (e.get("price") or "").strip()
+        line = f"<strong>{name}</strong>"
+        if details:
+            line += f", {html_escape(details)}"
+        if price:
+            line += f". {html_escape(price)}"
+        parts.append(f"<li>{line}</li>")
+    if current_day is not None:
+        parts.append("</ul>")
+    return "\n".join(parts) + "\n"
 
 # ── Shared HTML fragments ──────────────────────────────────────────────────────
 SITE_LOGO_SVG = """<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -651,7 +704,8 @@ VERIFIED EVENTS FOR THIS WEEKEND — use ONLY these events. Do not add, invent, 
         extra_rules = """- Every event in the list above MUST appear with its exact day, date, time, venue, and price
 - Do NOT include any event that is not in the list above
 - Do NOT write generic filler sections about trails, parks, or shopping unless they are tied to a listed event
-- Group the post by day (Friday / Saturday / Sunday), one H2 per day that has events"""
+- Group the post by day (Friday / Saturday / Sunday), one H2 per day that has events
+- A scannable list of the events and locations is added at the top of the post automatically. Do NOT open with your own list or summary of the events. Start with the introduction, then cover each event in the day sections"""
     else:
         topic_block = f"TOPIC: {topic}"
         extra_rules = "- At least one specific local detail (street, neighborhood, landmark, event)"
@@ -744,14 +798,19 @@ TAGGING RULES:
     raw = re.sub(r'```\s*','',raw)
     raw = re.sub(r'\s*```$','',raw)
     try:
-        return json.loads(raw)
+        post = json.loads(raw)
     except json.JSONDecodeError:
         try:
             from json_repair import repair_json
-            return json.loads(repair_json(raw))
+            post = json.loads(repair_json(raw))
         except Exception:
             _m = re.search("[{].*[}]", raw, re.DOTALL)
-            return json.loads(_m.group(0) if _m else raw)
+            post = json.loads(_m.group(0) if _m else raw)
+    if events:
+        # Events and locations up top, blog narrative below (Andrew,
+        # Dec 11, 2026). Built from the verified JSON, not the model.
+        post["body_html"] = weekend_events_list_html(events) + post.get("body_html", "")
+    return post
 
 # ── HTML builders ──────────────────────────────────────────────────────────────
 def build_post_html(post, pub_date, slug):
