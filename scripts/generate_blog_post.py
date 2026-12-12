@@ -179,68 +179,99 @@ def get_image_for_tag(tag, slug=""):
     return pool[hash(slug) % len(pool)]
 
 # ── Topic rotation ─────────────────────────────────────────────────────────────
-# Evergreen topics — always relevant, rotated by week
-EVERGREEN_TOPICS = [
-    "High Country real estate market update — prices, inventory, and what buyers and sellers should know right now in Boone, Blowing Rock, Banner Elk, and West Jefferson",
-    "Appalachian State University student housing: the buy-and-rent strategy for families of App State students",
-    "Buying land or mountain property in the High Country of NC — what to check before you make an offer",
-    "Relocation guide: why people are moving to Boone NC and the High Country — remote workers, retirees, and families",
-    "Second home and vacation property investment in the High Country — what makes a mountain property a strong investment",
-    "Why the High Country appeals to families, retirees, and remote workers — lifestyle, community, and real estate value",
-    "New construction vs. existing homes in the NC High Country — what buyers need to know",
-    "Selling a mountain home in the High Country — pricing strategy, timing, and what makes properties stand out",
-    "Short-term rental investment in the High Country — honest analysis of STR potential in Watauga, Avery, and Ashe counties",
-    "Buying a home near App State: what out-of-state families need to know about Boone NC real estate",
+# Option A (approved Dec 11, 2026): Monday and Wednesday posts use genuinely
+# new long-tail topics, each linking to its pillar page. The old rotation of
+# 10 recycled pillar topics created near-duplicate posts, so those topics are
+# off the rotation for good. Each entry is:
+# (slug, topic, pillar_path, pillar_label, months_or_None)
+# A topic is used once. Selection checks existing post folder names for the
+# exact slug, so a topic never repeats while unused topics remain. Seasonal
+# topics (months set) are preferred in their months. Thursday weather outlook
+# posts are written separately and Friday weekend events logic below is
+# untouched by this change.
+LONG_TAIL_TOPICS = [
+    ("app-state-parent-condo-vs-townhome-boone", "App State parents comparing a condo vs. a townhome in Boone: HOA documents, parking, maintenance, occupancy rules, and resale questions to ask before an offer", "/student-housing", "App State housing guide", None),
+    ("boone-occupancy-rules-app-state-parents", "Boone occupancy rules for App State parents: why bedroom count is not occupant count, and how to verify a specific address before counting roommate rent", "/student-housing", "App State housing guide", None),
+    ("appalcart-route-check-before-buying-boone", "How to check AppalCART route, stop, and schedule access for a specific Boone address before buying near App State", "/student-housing", "App State housing guide", (7, 8, 9)),
+    ("lees-mcrae-banner-elk-parent-buying-checklist", "Buying near Lees-McRae College in Banner Elk: town rules, HOA and condo documents, parking, and exit questions for parents", "/student-housing", "college housing guide", None),
+    ("move-in-week-boone-parent-checklist", "App State move-in week in Boone: a parent checklist for parking, leases, utilities, and what to verify before students arrive", "/student-housing", "App State housing guide", (8,)),
+    ("blowing-rock-str-rules-before-you-buy", "Short-term rental questions to verify before buying in Blowing Rock: town rules, HOA and deed restrictions, parking, and taxes", "/short-term-rental-investment", "short-term rental investment guide", None),
+    ("banner-elk-condo-str-documents-check", "Banner Elk condo short-term rental documents to read before an offer: rental caps, lease minimums, assessments, and parking rules", "/short-term-rental-investment", "short-term rental investment guide", None),
+    ("beech-mountain-winter-access-str-buyers", "Beech Mountain winter access for short-term rental buyers: roads, driveways, parking, cleaning access, and guest expectations", "/short-term-rental-investment", "short-term rental investment guide", (11, 12, 1, 2)),
+    ("septic-capacity-short-term-rental-bedroom-count", "Septic capacity and advertised bedroom count: what short-term rental buyers should verify before underwriting occupancy", "/short-term-rental-investment", "short-term rental investment guide", None),
+    ("str-cleaning-turnover-mountain-homes", "Short-term rental cleaning and turnover in mountain homes: laundry, supplies, inspection checklists, and local help when you live out of town", "/short-term-rental-investment", "short-term rental investment guide", None),
+    ("hoa-poa-rules-short-term-rental-high-country", "HOA and POA rules that can stop a High Country short-term rental: rental caps, minimum stays, parking, and approval requirements", "/short-term-rental-investment", "short-term rental investment guide", None),
+    ("str-insurance-questions-before-closing", "Insurance questions to ask before closing on a short-term rental: rental use disclosure, liability, furnishings, and vacancy terms", "/short-term-rental-investment", "short-term rental investment guide", None),
+    ("parking-neighbors-short-term-rental-boone", "Parking, neighbors, and local contact duties for Boone short-term rentals: what buyers should verify before operating", "/boone-short-term-rental-rules", "Boone short-term rental rules guide", None),
+    ("perc-test-questions-buying-land-watauga", "Perc test questions when buying land in Watauga County: soils, septic placement, permits, and what a failed test means for your plans", "/resources", "zoning and ordinance resources", None),
+    ("driveway-grade-mountain-land-access", "Driveway grade and winter access when buying mountain land: switchbacks, drainage, road maintenance, and emergency access questions", "/resources", "zoning and ordinance resources", None),
+    ("survey-easement-questions-high-country-land", "Survey and easement questions for High Country land buyers: access rights, shared driveways, encroachments, and recorded restrictions", "/resources", "zoning and ordinance resources", None),
+    ("well-water-questions-mountain-home-buyers", "Well water questions for mountain home buyers: flow, quality testing, pump age, storage, and records to request during due diligence", "/blog/2026-02-09-well-septic-due-diligence-mountain-property-nc/", "well and septic due diligence checklist", None),
+    ("floodplain-questions-creekfront-land-nc", "Floodplain questions for creekfront land in North Carolina: maps, insurance, building sites, and access after heavy rain", "/resources", "zoning and ordinance resources", None),
+    ("restrictions-poa-buying-land-ashe-watauga", "Restrictions and POA documents when buying land in Ashe and Watauga counties: building minimums, rentals, animals, and road dues", "/resources", "zoning and ordinance resources", None),
+    ("valle-crucis-buying-home-what-to-check", "Buying a home in Valle Crucis: historic district considerations, floodplain questions, access, and services to verify by address", "/areas", "areas served", None),
+    ("west-jefferson-downtown-vs-acreage", "West Jefferson downtown home vs. acreage outside town: walkability, utilities, restrictions, and resale questions", "/areas", "areas served", None),
+    ("deep-gap-commute-boone-home-buyers", "Deep Gap to Boone commute questions for home buyers: winter roads, services, internet verification, and daily routine tradeoffs", "/areas", "areas served", None),
+    ("foscoe-seven-devils-home-buying-questions", "Buying in Foscoe and Seven Devils: HOA documents, road access, views, utilities, and rental restrictions to verify", "/areas", "areas served", None),
+    ("todd-nc-river-property-questions", "Buying river property near Todd NC: floodplain, access, septic placement, and insurance questions before an offer", "/areas", "areas served", None),
+    ("blowing-rock-winter-access-home-buyers", "Blowing Rock winter access for home buyers: steep driveways, shade and ice, parking, and road maintenance questions", "/areas", "areas served", (11, 12, 1, 2)),
+    ("banner-elk-year-round-living-questions", "Year-round living in Banner Elk: winter access, services, HOA and condo obligations, and questions to ask before buying", "/areas", "areas served", None),
+    ("beech-mountain-elevation-winter-home-checklist", "Beech Mountain elevation and winter home checklist: heating, pipes, access, parking, and storm preparation questions", "/areas", "areas served", (11, 12, 1, 2)),
+    ("sugar-mountain-condo-buying-questions", "Sugar Mountain condo buying questions: HOA budgets, assessments, rental rules, parking, and winter access", "/areas", "areas served", None),
+    ("ashe-county-land-vs-watauga-county-questions", "Ashe County land vs. Watauga County land: zoning, restrictions, access, utilities, and services questions side by side", "/blog/2026-02-18-ashe-county-vs-watauga-county-land-comparison/", "Ashe County vs. Watauga County land comparison", None),
+    ("selling-mountain-home-winter-photos-access", "Selling a mountain home in winter: photography, safe showing access, heating, and disclosure questions for sellers", "/services", "services", (11, 12, 1, 2)),
+    ("septic-records-selling-mountain-home", "Septic records to gather before selling a mountain home: permits, pumping history, bedroom count, and repair documentation", "/services", "services", None),
+    ("pricing-view-home-leaf-out-season", "Pricing a view home during leaf-out season: seasonal views, photography timing, and buyer expectations in the High Country", "/blog/2026-02-13-mountain-views-leaf-out-problem-nc-high-country/", "leaf-out problem guide", (5, 6, 7, 8, 9)),
+    ("selling-condo-banner-elk-hoa-documents", "Selling a Banner Elk condo: HOA documents, assessments, rental history questions, and buyer financing checks", "/services", "services", None),
+    ("internet-service-questions-moving-high-country", "Internet service questions when moving to the High Country: verify provider, speed, and work-from-home needs by exact address", "/areas", "areas served", None),
+    ("winter-driving-moving-boone-what-to-plan", "Winter driving when moving to Boone: tires, driveway planning, road treatment, and questions to ask about a specific home", "/areas", "areas served", (11, 12, 1, 2)),
+    ("healthcare-access-questions-relocating-boone", "Healthcare access questions when relocating to Boone: providers, specialists, pharmacy, and travel planning to verify before a move", "/areas", "areas served", None),
+    ("second-home-checklist-before-offer-high-country", "Second home checklist before an offer in the High Country: caretaking, insurance, winterization, rental rules, and resale", "/services", "services", None),
+    ("due-diligence-period-nc-mountain-home-questions", "Due diligence period questions for a North Carolina mountain home: inspections, documents, repairs, and deadlines to calendar", "/faq", "frequently asked questions", None),
+    ("appraisal-gap-mountain-home-buyer-options", "Appraisal gap options for mountain home buyers: contract terms, cash differences, renegotiation, and walking away", "/faq", "frequently asked questions", None),
+    ("home-inspection-mountain-home-crawl-space", "Home inspection focus for mountain homes: crawl space moisture, drainage, heating, roof, and deck safety questions", "/faq", "frequently asked questions", None),
+    ("condo-hoa-budget-questions-high-country", "Condo HOA budget questions in the High Country: reserves, assessments, insurance, rental rules, and lender review", "/faq", "frequently asked questions", None),
+    ("spring-listing-prep-mountain-home", "Spring listing prep for a mountain home: exterior cleanup, drainage, deck safety, photography, and showing access", "/services", "services", (3, 4, 5)),
+    ("fall-leaf-season-showing-mountain-home", "Fall leaf season showings for mountain homes: view timing, parking, photography, and buyer traffic questions", "/services", "services", (9, 10)),
+    ("holiday-closing-timeline-mountain-home", "Holiday closing timeline for a mountain home: lender, attorney, insurance, and moving questions to settle early", "/faq", "frequently asked questions", (11, 12)),
+    ("summer-visitor-second-home-questions", "Summer visitors considering a High Country second home: questions to answer before a vacation turns into an offer", "/services", "services", (6, 7, 8)),
+    ("ski-season-condo-buying-questions", "Ski season condo buying questions near Banner Elk and Beech Mountain: HOA rules, parking, storage, and winter access", "/areas", "areas served", (12, 1, 2)),
 ]
 
-# Calendar-aware topics by month — only appears in the relevant window
-CALENDAR_TOPICS = {
-    # (month_start, month_end): topic
-    (1, 2):  "Winter real estate in the High Country — why January and February are underrated months to buy a mountain home",
-    (3, 3):  "Spring real estate season is arriving in the High Country — what buyers and sellers should do right now in March",
-    (4, 5):  "Spring is peak season in the High Country — what buyers need to know about competing in a busy spring market",
-    (6, 7):  "Summer in the Blue Ridge Mountains — why summer visitors become High Country buyers, and what they should know",
-    (8, 8):  "Back-to-school season and App State move-in — student housing market update and what parents should know",
-    (9, 9):  "Fall is coming to the High Country — why autumn is one of the best times to buy or sell mountain real estate",
-    (10, 10): "Leaf season in the High Country — foliage, fall buyers, and what the real estate market looks like in October",
-    (11, 11): "Thanksgiving and the holiday season approach — why serious buyers are still active and what sellers should know",
-    (12, 12): "Year-end real estate in the High Country — December buyers are serious and motivated, here's what that means",
-}
+def _used_topic_slugs():
+    used = set()
+    if BLOG_DIR.exists():
+        for d in BLOG_DIR.iterdir():
+            if d.is_dir():
+                for entry in LONG_TAIL_TOPICS:
+                    if d.name.endswith(entry[0]):
+                        used.add(entry[0])
+    return used
 
-def get_recent_tags_and_topics(days=10):
-    """Read the last N days of meta.json files and return recent titles/tags to avoid repeating."""
-    recent = []
-    if not BLOG_DIR.exists():
-        return recent
-    cutoff = date.today().toordinal() - days
-    for d in BLOG_DIR.iterdir():
-        if not d.is_dir():
-            continue
-        mf = d / "meta.json"
-        if not mf.exists():
-            continue
-        # Parse date from slug prefix YYYY-MM-DD
-        import re as _re
-        m = _re.match(r'(\d{4}-\d{2}-\d{2})', d.name)
-        if not m:
-            continue
-        try:
-            post_date = date.fromisoformat(m.group(1))
-        except ValueError:
-            continue
-        if post_date.toordinal() >= cutoff:
-            try:
-                meta = json.loads(mf.read_text())
-                recent.append(meta.get("title", "").lower())
-            except Exception:
-                pass
-    return recent
+def select_long_tail_topic():
+    """First unused long-tail topic, preferring seasonal topics in season.
+
+    Returns a dict, or None when every topic has been used. Callers skip the
+    Monday/Wednesday post rather than repeating a topic.
+    """
+    used = _used_topic_slugs()
+    month = date.today().month
+    seasonal = [e for e in LONG_TAIL_TOPICS if e[4] and month in e[4] and e[0] not in used]
+    evergreen = [e for e in LONG_TAIL_TOPICS if not e[4] and e[0] not in used]
+    pool = seasonal or evergreen
+    if not pool:
+        return None
+    slug, topic, pillar_path, pillar_label, months = pool[0]
+    return {
+        "slug": slug,
+        "topic": topic,
+        "pillar_path": pillar_path,
+        "pillar_label": pillar_label,
+    }
 
 def get_topic():
     today = date.today()
     dow   = today.weekday()
-    month = today.month
-    week  = today.isocalendar()[1]
 
     # Friday = always a weekend events/local life post
     if dow == 4:
@@ -250,25 +281,8 @@ def get_topic():
             f"including outdoor activities, local events, dining, and why this is a great time to explore the area as a potential buyer or visitor"
         )
 
-    # Check recent posts to avoid repeating the same calendar topic within the same week
-    recent_titles = get_recent_tags_and_topics(days=8)
-
-    # Check for a calendar-relevant topic this month
-    for (m_start, m_end), topic in CALENDAR_TOPICS.items():
-        if m_start <= month <= m_end:
-            # Extract the first 4 meaningful words of the calendar topic as a fingerprint
-            topic_words = [w.lower() for w in topic.split()[:6] if len(w) > 3]
-            recently_used = any(
-                any(word in title for word in topic_words)
-                for title in recent_titles
-            )
-            if week % 2 == 1 and not recently_used:
-                return topic
-            # Fall through to evergreen if calendar topic was used recently
-
-    # Fall back to evergreen rotation — offset by day-of-week so Mon/Wed/Fri get different topics
-    dow_offset = {0: 0, 2: 1, 4: 2}.get(dow, 0)
-    return EVERGREEN_TOPICS[(week + dow_offset) % len(EVERGREEN_TOPICS)]
+    # Monday and Wednesday = one unused long-tail topic (Option A).
+    return select_long_tail_topic()
 
 def get_season():
     m = date.today().month
@@ -707,8 +721,26 @@ VERIFIED EVENTS FOR THIS WEEKEND — use ONLY these events. Do not add, invent, 
 - Group the post by day (Friday / Saturday / Sunday), one H2 per day that has events
 - A scannable list of the events and locations is added at the top of the post automatically. Do NOT open with your own list or summary of the events. Start with the introduction, then cover each event in the day sections"""
     else:
-        topic_block = f"TOPIC: {topic}"
-        extra_rules = "- At least one specific local detail (street, neighborhood, landmark, event)"
+        # Monday/Wednesday long-tail topic (Option A). The post must link to
+        # its pillar page and use the exact topic slug so the topic is never
+        # repeated. Friday weekend-events posts never reach this branch.
+        topic_block = (
+            f"TOPIC: {topic['topic']}\n"
+            f"REQUIRED SLUG: {topic['slug']}\n"
+            f"REQUIRED PILLAR LINK: <a href=\"{topic['pillar_path']}\">{topic['pillar_label']}</a>"
+        )
+        extra_rules = (
+            "- At least one specific local detail (street, neighborhood, landmark, event)\n"
+            "- Include the required pillar link exactly once, naturally in the body, using that exact anchor tag\n"
+            "- Set the JSON slug field to the required slug exactly\n"
+            "- Do not invent rents, prices, returns, occupancy, enrollment, or market statistics. Cut any number you cannot source\n"
+            "- Do not promote renting extra bedrooms to unrelated occupants. Boone occupancy rules limit unrelated occupants by district\n"
+            "- Never use em dashes. Use ... instead"
+        )
+    if events:
+        body_rule = "full post body using only h2/p/ul/li/strong/em tags — NO attributes on any tags, plain tags only (e.g. <h2> not <h2 class=something>)"
+    else:
+        body_rule = "full post body using only h2/p/ul/li/strong/em tags, plus the one required pillar anchor tag. No other attributes on any tags (e.g. <h2> not <h2 class=something>)"
     prompt = f"""You are writing a blog post for Andrew Plyler, REALTOR\u00ae at Blue Ridge Realty & Investments in Boone, NC.
 Andrew was born in Boone, grew up in Fayetteville, and graduated from App State in 2002. His family has had a home in Valle Crucis since 1978. In 2020, turning 40 and facing a cancelled camp season due to Covid, he decided to plant his roots in the High Country for good and switch careers to real estate. He is a REALTOR®/Broker, specializing in High Country real estate.
 
@@ -739,7 +771,7 @@ OUTPUT: respond ONLY with a JSON object (no markdown fences):
   "image_url": "leave blank — image is assigned automatically from assets/blog/ library based on tag",
   "image_alt": "descriptive alt text for the image",
   "tag": "one of: land | investment | market | relocation | local | selling",
-  "body_html": "full post body using only h2/p/ul/li/strong/em tags — NO attributes on any tags, plain tags only (e.g. <h2> not <h2 class=something>)"
+  "body_html": "{body_rule}"
 }}
 
 TAGGING RULES:
@@ -1134,6 +1166,17 @@ def main():
         BLOG_INDEX_ROOT.write_text(index_html, encoding="utf-8")
         BLOG_INDEX_SUB.write_text(index_html, encoding="utf-8")
         print(f"  \u2713 Index rebuilt ({len(all_meta)} posts)")
+        return
+
+    # Monday/Wednesday long-tail topics are used once each (Option A). When
+    # the list is exhausted, skip rather than repeating a topic.
+    if today.weekday() in (0, 2) and select_long_tail_topic() is None:
+        print("  Long-tail topic list exhausted... skipping Monday/Wednesday post instead of repeating a topic.")
+        all_meta   = collect_all_meta()
+        index_html = build_index_html(all_meta)
+        BLOG_INDEX_ROOT.write_text(index_html, encoding="utf-8")
+        BLOG_INDEX_SUB.write_text(index_html, encoding="utf-8")
+        print(f"  Index rebuilt ({len(all_meta)} posts)")
         return
 
     post     = generate_post()

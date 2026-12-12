@@ -24,3 +24,125 @@
   to = "https://www.blueridgerealty.net/homes-for-sale-search/?utm_source=plyler.realtor&utm_medium=referral&utm_campaign=search-properties"
   status = 301
   force = true
+
+# Blog consolidation Batch 1 (Dec 11, 2026): App State and STR duplicates to pillars
+
+[[redirects]]
+  from = "/blog/2026-04-29-buying-home-near-app-state-boone-nc-real-estate-guide/"
+  to = "/student-housing"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/2026-05-13-appalachian-state-student-housing-buy-and-rent-strategy-boone-nc/"
+  to = "/student-housing"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/2026-05-18-appalachian-state-student-housing-buy-and-rent-strategy/"
+  to = "/student-housing"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/2026-07-08-buying-home-near-app-state-boone-nc-real-estate-guide/"
+  to = "/student-housing"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/2026-07-27-buy-home-boone-nc-appalachian-state-student-housing/"
+  to = "/student-housing"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/2026-08-10-app-state-move-in-2026-student-housing-boone-nc/"
+  to = "/student-housing"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/2026-08-24-app-state-move-in-student-housing-boone-nc-2026/"
+  to = "/student-housing"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/2026-09-16-buying-home-near-app-state-boone-nc-real-estate-guide/"
+  to = "/student-housing"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/2026-09-21-buying-home-near-app-state-boone-nc-real-estate-guide/"
+  to = "/student-housing"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/2026-09-30-appalachian-state-student-housing-buy-and-rent-strategy-boone-nc/"
+  to = "/student-housing"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/2026-11-25-buying-home-near-app-state-boone-nc-real-estate-guide/"
+  to = "/student-housing"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/2026-12-01-buying-home-near-app-state-boone-nc-out-of-state-families/"
+  to = "/student-housing"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/2026-04-22-short-term-rental-investment-high-country-nc/"
+  to = "/short-term-rental-investment"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/2026-04-27-short-term-rental-investment-high-country-nc/"
+  to = "/short-term-rental-investment"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/2026-07-01-short-term-rental-investment-high-country-nc/"
+  to = "/short-term-rental-investment"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/2026-07-06-short-term-rental-investment-high-country-nc/"
+  to = "/short-term-rental-investment"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/2026-09-09-short-term-rental-investment-high-country-nc-honest-analysis/"
+  to = "/short-term-rental-investment"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/2026-09-14-short-term-rental-investment-high-country-nc/"
+  to = "/short-term-rental-investment"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/2026-11-18-short-term-rental-investment-high-country-nc/"
+  to = "/short-term-rental-investment"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/2026-11-24-short-term-rental-investment-high-country-nc/"
+  to = "/short-term-rental-investment"
+  status = 301
+  force = true
