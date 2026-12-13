@@ -440,14 +440,15 @@ def shared_head(title, description, canonical, keywords="", og_type="article", p
 
 def shared_header(active_page="blog"):
     pages = [
-        ("","Home"), ("about","About"), ("areas","Areas"),
+        ("about","About"), ("areas","Areas"),
         ("services","Services"), ("home-value","Home Value"),
         ("faq","FAQ"), ("resources","Resources"),
-        ("blog","Blog"), ("contact","Contact"),
+        ("blog","Blog"), ("high-country-brief/","The Brief"),
+        ("contact","Contact"),
     ]
     links = ""
     for href, label in pages:
-        page_id = href.split("/")[-1] or "index"
+        page_id = href.rstrip("/").split("/")[-1] or "index"
         aria    = ' aria-current="page"' if page_id == active_page else ""
         href_val = "/" if href == "" else f"/{href}"
         links  += f'      <a href="{href_val}"{aria}>{label}</a>\n'
