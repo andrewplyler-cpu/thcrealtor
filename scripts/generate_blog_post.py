@@ -679,6 +679,46 @@ POST_CSS = """
 """
 
 
+FILTER_CSS = """
+  .blog-filter-label {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin: 0 0 9px;
+  }
+  .blog-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 2rem;
+  }
+  .filter-btn {
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    border-radius: var(--radius-full);
+    padding: 9px 15px;
+    min-height: 40px;
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+  .filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+  .filter-btn.active {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #1c1608;
+    font-weight: 700;
+  }
+  .filter-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+"""
+
+
 # ── Tag display metadata ───────────────────────────────────────────────────────
 TAG_META = {
     "land":       {"label": "Land",            "color": "#8B4A1A", "bg": "#F5EDE8", "css": "tag-land"},
@@ -1505,7 +1545,7 @@ def build_index_html(all_posts):
     }}
   }}
   </script>
-  <style>{POST_CSS}</style>
+  <style>{POST_CSS}{FILTER_CSS}</style>
 {GUIDE_POPUP_CSS}
 </head>
 <body>
@@ -1524,14 +1564,15 @@ def build_index_html(all_posts):
 
   <section class="section">
     <div class="container">
-      <div class="blog-filter-bar">
-        <button class="filter-btn active" data-filter="all">All Posts</button>
-        <button class="filter-btn" data-filter="market">Market</button>
-        <button class="filter-btn" data-filter="land">Land</button>
-        <button class="filter-btn" data-filter="investment">Investment &amp; STR</button>
-        <button class="filter-btn" data-filter="relocation">Relocation</button>
-        <button class="filter-btn" data-filter="local">Local Life</button>
-        <button class="filter-btn" data-filter="selling">Selling</button>
+      <p class="blog-filter-label" id="blogFilterLabel">Filter by topic</p>
+      <div class="blog-filter-bar" role="group" aria-labelledby="blogFilterLabel">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Posts</button>
+        <button type="button" class="filter-btn" data-filter="market" aria-pressed="false">Market</button>
+        <button type="button" class="filter-btn" data-filter="land" aria-pressed="false">Land</button>
+        <button type="button" class="filter-btn" data-filter="investment" aria-pressed="false">Investment &amp; STR</button>
+        <button type="button" class="filter-btn" data-filter="relocation" aria-pressed="false">Relocation</button>
+        <button type="button" class="filter-btn" data-filter="local" aria-pressed="false">Local Life</button>
+        <button type="button" class="filter-btn" data-filter="selling" aria-pressed="false">Selling</button>
       </div>
       <div class="grid-3" id="blogGrid">
 {cards}
@@ -1544,8 +1585,9 @@ def build_index_html(all_posts):
     var cards=document.querySelectorAll("#blogGrid .blog-card");
     btns.forEach(function(btn){{
       btn.addEventListener("click",function(){{
-        btns.forEach(function(b){{b.classList.remove("active");}});
+        btns.forEach(function(b){{b.classList.remove("active");b.setAttribute("aria-pressed","false");}});
         btn.classList.add("active");
+        btn.setAttribute("aria-pressed","true");
         var f=btn.getAttribute("data-filter");
         cards.forEach(function(card){{
           card.style.display=(f==="all"||card.getAttribute("data-tag")===f)?"":"none";
