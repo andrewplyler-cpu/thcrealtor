@@ -42,3 +42,4 @@
 - Home value estimator: https://plyler.realtor/home-value
 - Contact: https://plyler.realtor/contact
 - Blog: https://plyler.realtor/blog
+- The High Country Brief: https://plyler.realtor/high-country-brief/

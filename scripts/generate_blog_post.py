@@ -717,7 +717,51 @@ FILTER_CSS = """
   }
   .filter-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
   .tag-weather { background:#E8F0F7;color:#2E5A7B; }
+  .brief-banner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-8);
+    padding: clamp(1.1rem, 3vw, 1.5rem);
+    border: 1px solid rgba(216,178,90,.55);
+    border-left: 6px solid #d8b25a;
+    border-radius: 16px;
+    background: linear-gradient(135deg,#123c33,#0c2b25);
+    color: #fff8e7;
+  }
+  .brief-banner-kicker {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #e6c878;
+    margin: 0 0 6px;
+  }
+  .brief-banner h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    line-height: 1.1;
+    margin: 0 0 6px;
+    color: #fff8e7;
+  }
+  .brief-banner p { margin: 0; color: #f3ead2; line-height: 1.55; max-width: 680px; }
+  .brief-banner a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: var(--radius-full);
+    background: #d8b25a;
+    color: #17352d;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .brief-banner a:hover { background: #e6c878; color: #17352d; }
 """
+
 
 
 # ── Tag display metadata ───────────────────────────────────────────────────────
@@ -1572,6 +1616,14 @@ def build_index_html(all_posts):
 
   <section class="section">
     <div class="container">
+      <div class="brief-banner">
+        <div>
+          <p class="brief-banner-kicker">New pilot</p>
+          <h2>The High Country Brief</h2>
+          <p>Local changes that matter to homeowners, buyers, landlords, and second-home owners in Watauga, Avery, and Ashe counties.</p>
+        </div>
+        <a href="/high-country-brief/">Read the pilot edition &rarr;</a>
+      </div>
       <p class="blog-filter-label" id="blogFilterLabel">Filter by topic</p>
       <div class="blog-filter-bar" role="group" aria-labelledby="blogFilterLabel">
         <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Posts</button>
