@@ -470,3 +470,21 @@
   to = "/areas"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/blog/2026-03-23-spring-real-estate-season-high-country-boone-nc-2026/"
+  to = "/spring-real-estate-boone"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/2026-03-23-spring-real-estate-season-boone-nc-march-2026/"
+  to = "/spring-real-estate-boone"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/2026-03-23-spring-real-estate-season-boone-nc-2026/"
+  to = "/spring-real-estate-boone"
+  status = 301
+  force = true
