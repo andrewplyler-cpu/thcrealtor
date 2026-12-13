@@ -195,20 +195,20 @@ LONG_TAIL_TOPICS = [
     ("appalcart-route-check-before-buying-boone", "How to check AppalCART route, stop, and schedule access for a specific Boone address before buying near App State", "/student-housing", "App State housing guide", (7, 8, 9)),
     ("lees-mcrae-banner-elk-parent-buying-checklist", "Buying near Lees-McRae College in Banner Elk: town rules, HOA and condo documents, parking, and exit questions for parents", "/student-housing", "college housing guide", None),
     ("move-in-week-boone-parent-checklist", "App State move-in week in Boone: a parent checklist for parking, leases, utilities, and what to verify before students arrive", "/student-housing", "App State housing guide", (8,)),
-    ("blowing-rock-str-rules-before-you-buy", "Short-term rental questions to verify before buying in Blowing Rock: town rules, HOA and deed restrictions, parking, and taxes", "/short-term-rental-investment", "short-term rental investment guide", None),
-    ("banner-elk-condo-str-documents-check", "Banner Elk condo short-term rental documents to read before an offer: rental caps, lease minimums, assessments, and parking rules", "/short-term-rental-investment", "short-term rental investment guide", None),
+    ("blowing-rock-str-rules-before-you-buy", "Short-term rental questions to verify before buying in Blowing Rock: town rules, HOA and deed restrictions, parking, and taxes", "/blowing-rock-short-term-rental-rules", "Blowing Rock short-term rental rules", None),
+    ("banner-elk-condo-str-documents-check", "Banner Elk condo short-term rental documents to read before an offer: rental caps, lease minimums, assessments, and parking rules", "/banner-elk-short-term-rental-rules", "Banner Elk short-term rental rules", None),
     ("beech-mountain-winter-access-str-buyers", "Beech Mountain winter access for short-term rental buyers: roads, driveways, parking, cleaning access, and guest expectations", "/short-term-rental-investment", "short-term rental investment guide", (11, 12, 1, 2)),
     ("septic-capacity-short-term-rental-bedroom-count", "Septic capacity and advertised bedroom count: what short-term rental buyers should verify before underwriting occupancy", "/short-term-rental-investment", "short-term rental investment guide", None),
     ("str-cleaning-turnover-mountain-homes", "Short-term rental cleaning and turnover in mountain homes: laundry, supplies, inspection checklists, and local help when you live out of town", "/short-term-rental-investment", "short-term rental investment guide", None),
     ("hoa-poa-rules-short-term-rental-high-country", "HOA and POA rules that can stop a High Country short-term rental: rental caps, minimum stays, parking, and approval requirements", "/short-term-rental-investment", "short-term rental investment guide", None),
     ("str-insurance-questions-before-closing", "Insurance questions to ask before closing on a short-term rental: rental use disclosure, liability, furnishings, and vacancy terms", "/short-term-rental-investment", "short-term rental investment guide", None),
     ("parking-neighbors-short-term-rental-boone", "Parking, neighbors, and local contact duties for Boone short-term rentals: what buyers should verify before operating", "/boone-short-term-rental-rules", "Boone short-term rental rules guide", None),
-    ("perc-test-questions-buying-land-watauga", "Perc test questions when buying land in Watauga County: soils, septic placement, permits, and what a failed test means for your plans", "/resources", "zoning and ordinance resources", None),
-    ("driveway-grade-mountain-land-access", "Driveway grade and winter access when buying mountain land: switchbacks, drainage, road maintenance, and emergency access questions", "/resources", "zoning and ordinance resources", None),
-    ("survey-easement-questions-high-country-land", "Survey and easement questions for High Country land buyers: access rights, shared driveways, encroachments, and recorded restrictions", "/resources", "zoning and ordinance resources", None),
+    ("perc-test-questions-buying-land-watauga", "Perc test questions when buying land in Watauga County: soils, septic placement, permits, and what a failed test means for your plans", "/buying-land-high-country", "buying land guide", None),
+    ("driveway-grade-mountain-land-access", "Driveway grade and winter access when buying mountain land: switchbacks, drainage, road maintenance, and emergency access questions", "/buying-land-high-country", "buying land guide", None),
+    ("survey-easement-questions-high-country-land", "Survey and easement questions for High Country land buyers: access rights, shared driveways, encroachments, and recorded restrictions", "/buying-land-high-country", "buying land guide", None),
     ("well-water-questions-mountain-home-buyers", "Well water questions for mountain home buyers: flow, quality testing, pump age, storage, and records to request during due diligence", "/blog/2026-02-09-well-septic-due-diligence-mountain-property-nc/", "well and septic due diligence checklist", None),
-    ("floodplain-questions-creekfront-land-nc", "Floodplain questions for creekfront land in North Carolina: maps, insurance, building sites, and access after heavy rain", "/resources", "zoning and ordinance resources", None),
-    ("restrictions-poa-buying-land-ashe-watauga", "Restrictions and POA documents when buying land in Ashe and Watauga counties: building minimums, rentals, animals, and road dues", "/resources", "zoning and ordinance resources", None),
+    ("floodplain-questions-creekfront-land-nc", "Floodplain questions for creekfront land in North Carolina: maps, insurance, building sites, and access after heavy rain", "/buying-land-high-country", "buying land guide", None),
+    ("restrictions-poa-buying-land-ashe-watauga", "Restrictions and POA documents when buying land in Ashe and Watauga counties: building minimums, rentals, animals, and road dues", "/buying-land-high-country", "buying land guide", None),
     ("valle-crucis-buying-home-what-to-check", "Buying a home in Valle Crucis: historic district considerations, floodplain questions, access, and services to verify by address", "/areas", "areas served", None),
     ("west-jefferson-downtown-vs-acreage", "West Jefferson downtown home vs. acreage outside town: walkability, utilities, restrictions, and resale questions", "/areas", "areas served", None),
     ("deep-gap-commute-boone-home-buyers", "Deep Gap to Boone commute questions for home buyers: winter roads, services, internet verification, and daily routine tradeoffs", "/areas", "areas served", None),
@@ -219,22 +219,22 @@ LONG_TAIL_TOPICS = [
     ("beech-mountain-elevation-winter-home-checklist", "Beech Mountain elevation and winter home checklist: heating, pipes, access, parking, and storm preparation questions", "/areas", "areas served", (11, 12, 1, 2)),
     ("sugar-mountain-condo-buying-questions", "Sugar Mountain condo buying questions: HOA budgets, assessments, rental rules, parking, and winter access", "/areas", "areas served", None),
     ("ashe-county-land-vs-watauga-county-questions", "Ashe County land vs. Watauga County land: zoning, restrictions, access, utilities, and services questions side by side", "/blog/2026-02-18-ashe-county-vs-watauga-county-land-comparison/", "Ashe County vs. Watauga County land comparison", None),
-    ("selling-mountain-home-winter-photos-access", "Selling a mountain home in winter: photography, safe showing access, heating, and disclosure questions for sellers", "/services", "services", (11, 12, 1, 2)),
-    ("septic-records-selling-mountain-home", "Septic records to gather before selling a mountain home: permits, pumping history, bedroom count, and repair documentation", "/services", "services", None),
+    ("selling-mountain-home-winter-photos-access", "Selling a mountain home in winter: photography, safe showing access, heating, and disclosure questions for sellers", "/selling-a-mountain-home", "selling a mountain home guide", (11, 12, 1, 2)),
+    ("septic-records-selling-mountain-home", "Septic records to gather before selling a mountain home: permits, pumping history, bedroom count, and repair documentation", "/selling-a-mountain-home", "selling a mountain home guide", None),
     ("pricing-view-home-leaf-out-season", "Pricing a view home during leaf-out season: seasonal views, photography timing, and buyer expectations in the High Country", "/blog/2026-02-13-mountain-views-leaf-out-problem-nc-high-country/", "leaf-out problem guide", (5, 6, 7, 8, 9)),
-    ("selling-condo-banner-elk-hoa-documents", "Selling a Banner Elk condo: HOA documents, assessments, rental history questions, and buyer financing checks", "/services", "services", None),
-    ("internet-service-questions-moving-high-country", "Internet service questions when moving to the High Country: verify provider, speed, and work-from-home needs by exact address", "/areas", "areas served", None),
-    ("winter-driving-moving-boone-what-to-plan", "Winter driving when moving to Boone: tires, driveway planning, road treatment, and questions to ask about a specific home", "/areas", "areas served", (11, 12, 1, 2)),
-    ("healthcare-access-questions-relocating-boone", "Healthcare access questions when relocating to Boone: providers, specialists, pharmacy, and travel planning to verify before a move", "/areas", "areas served", None),
-    ("second-home-checklist-before-offer-high-country", "Second home checklist before an offer in the High Country: caretaking, insurance, winterization, rental rules, and resale", "/services", "services", None),
+    ("selling-condo-banner-elk-hoa-documents", "Selling a Banner Elk condo: HOA documents, assessments, rental history questions, and buyer financing checks", "/selling-a-mountain-home", "selling a mountain home guide", None),
+    ("internet-service-questions-moving-high-country", "Internet service questions when moving to the High Country: verify provider, speed, and work-from-home needs by exact address", "/moving-to-boone", "moving to Boone guide", None),
+    ("winter-driving-moving-boone-what-to-plan", "Winter driving when moving to Boone: tires, driveway planning, road treatment, and questions to ask about a specific home", "/moving-to-boone", "moving to Boone guide", (11, 12, 1, 2)),
+    ("healthcare-access-questions-relocating-boone", "Healthcare access questions when relocating to Boone: providers, specialists, pharmacy, and travel planning to verify before a move", "/moving-to-boone", "moving to Boone guide", None),
+    ("second-home-checklist-before-offer-high-country", "Second home checklist before an offer in the High Country: caretaking, insurance, winterization, rental rules, and resale", "/second-home-investment", "second-home investment guide", None),
     ("due-diligence-period-nc-mountain-home-questions", "Due diligence period questions for a North Carolina mountain home: inspections, documents, repairs, and deadlines to calendar", "/faq", "frequently asked questions", None),
     ("appraisal-gap-mountain-home-buyer-options", "Appraisal gap options for mountain home buyers: contract terms, cash differences, renegotiation, and walking away", "/faq", "frequently asked questions", None),
     ("home-inspection-mountain-home-crawl-space", "Home inspection focus for mountain homes: crawl space moisture, drainage, heating, roof, and deck safety questions", "/faq", "frequently asked questions", None),
     ("condo-hoa-budget-questions-high-country", "Condo HOA budget questions in the High Country: reserves, assessments, insurance, rental rules, and lender review", "/faq", "frequently asked questions", None),
-    ("spring-listing-prep-mountain-home", "Spring listing prep for a mountain home: exterior cleanup, drainage, deck safety, photography, and showing access", "/services", "services", (3, 4, 5)),
-    ("fall-leaf-season-showing-mountain-home", "Fall leaf season showings for mountain homes: view timing, parking, photography, and buyer traffic questions", "/services", "services", (9, 10)),
-    ("holiday-closing-timeline-mountain-home", "Holiday closing timeline for a mountain home: lender, attorney, insurance, and moving questions to settle early", "/faq", "frequently asked questions", (11, 12)),
-    ("summer-visitor-second-home-questions", "Summer visitors considering a High Country second home: questions to answer before a vacation turns into an offer", "/services", "services", (6, 7, 8)),
+    ("spring-listing-prep-mountain-home", "Spring listing prep for a mountain home: exterior cleanup, drainage, deck safety, photography, and showing access", "/spring-real-estate-boone", "spring real estate guide", (3, 4, 5)),
+    ("fall-leaf-season-showing-mountain-home", "Fall leaf season showings for mountain homes: view timing, parking, photography, and buyer traffic questions", "/leaf-season-real-estate", "leaf-season real estate guide", (9, 10)),
+    ("holiday-closing-timeline-mountain-home", "Holiday closing timeline for a mountain home: lender, attorney, insurance, and moving questions to settle early", "/holiday-market-boone", "holiday market guide", (11, 12)),
+    ("summer-visitor-second-home-questions", "Summer visitors considering a High Country second home: questions to answer before a vacation turns into an offer", "/second-home-investment", "second-home investment guide", (6, 7, 8)),
     ("ski-season-condo-buying-questions", "Ski season condo buying questions near Banner Elk and Beech Mountain: HOA rules, parking, storage, and winter access", "/areas", "areas served", (12, 1, 2)),
 ]
 
@@ -1092,6 +1092,87 @@ def build_index_html(all_posts):
 </body>
 </html>"""
 
+# Retired duplicate posts (blog consolidation, Dec 2026). Their folders may
+# remain in the repo for later batched cleanup, and netlify.toml redirects
+# their URLs to pillar pages with force = true. They must never re-enter
+# the blog index.
+RETIRED_SLUGS = {
+    "2026-03-25-spring-real-estate-season-high-country-boone-nc",
+    "2026-04-06-spring-real-estate-boone-nc-buyers-guide",
+    "2026-04-20-spring-real-estate-market-boone-nc-buyer-guide",
+    "2026-05-04-buying-home-boone-nc-spring-market-tips",
+    "2026-05-20-spring-real-estate-boone-nc-buyers-guide",
+    "2026-10-07-fall-foliage-real-estate-boone-nc-october-2026",
+    "2026-10-19-fall-foliage-boone-nc-real-estate-october",
+    "2026-10-21-leaf-season-fall-real-estate-boone-nc",
+    "2026-11-02-boone-nc-real-estate-thanksgiving-holiday-buyers-sellers",
+    "2026-11-16-boone-nc-real-estate-holiday-season-buyers-sellers",
+    "2026-03-19-blowing-rock-banner-elk-and-boone-a-practical-snapshot",
+    "2026-03-20-practical-high-country-real-estate-living-in-the-high-country",
+    "2026-03-20-moving-to-boone-nc-high-country-relocation-guide",
+    "2026-05-27-moving-to-boone-nc-relocation-guide",
+    "2026-08-05-relocation-guide-moving-to-boone-nc-high-country",
+    "2026-10-14-moving-to-boone-nc-relocation-guide",
+    "2026-04-01-why-families-retirees-remote-workers-love-boone-nc",
+    "2026-06-10-why-families-retirees-remote-workers-love-boone-nc",
+    "2026-08-19-why-families-retirees-remote-workers-love-boone-nc",
+    "2026-10-28-why-families-retirees-remote-workers-love-boone-nc",
+    "2026-04-15-how-to-sell-mountain-home-high-country-nc",
+    "2026-06-24-how-to-sell-mountain-home-high-country-nc",
+    "2026-09-02-how-to-sell-mountain-home-boone-nc-high-country",
+    "2026-09-07-how-to-sell-mountain-home-high-country-boone-nc",
+    "2026-11-11-selling-mountain-home-boone-nc-pricing-strategy",
+    "2026-05-06-high-country-nc-real-estate-market-update-spring-2026",
+    "2026-05-11-high-country-nc-real-estate-market-update-spring-2026",
+    "2026-07-15-high-country-nc-real-estate-market-update-summer-2026",
+    "2026-07-20-high-country-nc-real-estate-market-update-summer-2026",
+    "2026-09-23-high-country-nc-real-estate-market-update-fall-2026",
+    "2026-09-28-high-country-nc-real-estate-market-update-fall-2026",
+    "2026-03-01-is-2026-good-year-buy-mountain-home",
+    "2026-04-08-new-construction-vs-existing-homes-boone-nc-high-country",
+    "2026-04-13-new-construction-vs-existing-homes-boone-nc-high-country",
+    "2026-06-17-new-construction-vs-existing-homes-boone-nc-high-country",
+    "2026-06-22-new-construction-vs-existing-homes-boone-nc-high-country",
+    "2026-08-26-new-construction-vs-existing-homes-boone-nc-high-country",
+    "2026-08-31-new-construction-vs-existing-homes-nc-high-country",
+    "2026-11-04-new-construction-vs-existing-homes-nc-high-country",
+    "2026-11-09-new-construction-vs-existing-homes-boone-nc",
+    "2026-01-20-complete-guide-buying-land-nc-high-country",
+    "2026-05-25-buying-mountain-land-nc-due-diligence-checklist",
+    "2026-08-03-buying-mountain-land-nc-due-diligence-checklist",
+    "2026-10-12-buying-mountain-land-nc-what-to-check-before-offer",
+    "2026-03-30-mountain-property-investment-high-country-nc",
+    "2026-06-03-mountain-property-nc-second-home-investment-high-country",
+    "2026-06-08-mountain-property-investment-high-country-nc",
+    "2026-08-12-mountain-property-investment-high-country-nc",
+    "2026-08-17-mountain-property-investment-high-country-nc",
+    "2026-10-26-mountain-second-home-investment-boone-nc",
+    "2026-06-01-why-summer-visitors-become-high-country-buyers",
+    "2026-06-15-summer-visitors-become-high-country-buyers-boone-nc",
+    "2026-06-29-why-summer-visitors-become-boone-nc-buyers",
+    "2026-07-29-why-summer-visitors-buy-homes-boone-nc",
+    "2026-04-29-buying-home-near-app-state-boone-nc-real-estate-guide",
+    "2026-05-13-appalachian-state-student-housing-buy-and-rent-strategy-boone-nc",
+    "2026-05-18-appalachian-state-student-housing-buy-and-rent-strategy",
+    "2026-07-08-buying-home-near-app-state-boone-nc-real-estate-guide",
+    "2026-07-27-buy-home-boone-nc-appalachian-state-student-housing",
+    "2026-08-10-app-state-move-in-2026-student-housing-boone-nc",
+    "2026-08-24-app-state-move-in-student-housing-boone-nc-2026",
+    "2026-09-16-buying-home-near-app-state-boone-nc-real-estate-guide",
+    "2026-09-21-buying-home-near-app-state-boone-nc-real-estate-guide",
+    "2026-09-30-appalachian-state-student-housing-buy-and-rent-strategy-boone-nc",
+    "2026-11-25-buying-home-near-app-state-boone-nc-real-estate-guide",
+    "2026-12-01-buying-home-near-app-state-boone-nc-out-of-state-families",
+    "2026-04-22-short-term-rental-investment-high-country-nc",
+    "2026-04-27-short-term-rental-investment-high-country-nc",
+    "2026-07-01-short-term-rental-investment-high-country-nc",
+    "2026-07-06-short-term-rental-investment-high-country-nc",
+    "2026-09-09-short-term-rental-investment-high-country-nc-honest-analysis",
+    "2026-09-14-short-term-rental-investment-high-country-nc",
+    "2026-11-18-short-term-rental-investment-high-country-nc",
+    "2026-11-24-short-term-rental-investment-high-country-nc",
+}
+
 # ── Collect all post metadata ──────────────────────────────────────────────────
 def collect_all_meta():
     """
@@ -1099,14 +1180,15 @@ def collect_all_meta():
     Manual posts take precedence if a slug matches. Result sorted newest-first.
     """
     manual_slugs = {p["slug"] for p in MANUAL_POSTS}
+    manual_posts = [p for p in MANUAL_POSTS if p["slug"] not in RETIRED_SLUGS]
     auto_posts = []
 
     if BLOG_DIR.exists():
         for d in BLOG_DIR.iterdir():
             if not d.is_dir():
                 continue
-            if d.name in manual_slugs:
-                continue  # manual post owns this slug
+            if d.name in manual_slugs or d.name in RETIRED_SLUGS:
+                continue  # manual post owns this slug, or post is retired
             mf = d / "meta.json"
             if mf.exists():
                 try:
@@ -1119,7 +1201,7 @@ def collect_all_meta():
                 except Exception:
                     pass
 
-    all_posts = list(MANUAL_POSTS) + auto_posts
+    all_posts = list(manual_posts) + auto_posts
 
     # Sort newest-first by slug (slug starts with YYYY-MM-DD)
     def sort_key(p):
