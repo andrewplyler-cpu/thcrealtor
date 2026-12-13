@@ -716,11 +716,13 @@ FILTER_CSS = """
     font-weight: 700;
   }
   .filter-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .tag-weather { background:#E8F0F7;color:#2E5A7B; }
 """
 
 
 # ── Tag display metadata ───────────────────────────────────────────────────────
 TAG_META = {
+    "weather":    {"label": "Weather",          "color": "#2E5A7B", "bg": "#E8F0F7", "css": "tag-weather"},
     "land":       {"label": "Land",            "color": "#8B4A1A", "bg": "#F5EDE8", "css": "tag-land"},
     "investment": {"label": "Investment & STR", "color": "#3D7A78", "bg": "#E8F5F4", "css": "tag-investment"},
     "market":     {"label": "Market",           "color": "#C0622A", "bg": "#FFF0E8", "css": "tag-market"},
@@ -938,6 +940,7 @@ def build_post_html(post, pub_date, slug):
 .tag-investment {{ background:#E8F5F4;color:#3D7A78; }}
 .tag-land       {{ background:#F5EDE8;color:#8B4A1A; }}
 .tag-local      {{ background:#F0EBE8;color:#6B5A4A; }}
+.tag-weather    {{ background:#E8F0F7;color:#2E5A7B; }}
 .tag-selling    {{ background:#E8EFF5;color:#1A3B5C; }}
 .tag-filter-btn {{ background:white;border:1px solid #D5CCC0;color:#5A4A3A;padding:0.35rem 0.9rem;border-radius:99px;font-size:0.8rem;font-weight:600;cursor:pointer;transition:all 0.18s;font-family:inherit; }}
 .tag-filter-btn:hover,.tag-filter-btn.active {{ background:#3B2F2F;color:white;border-color:#3B2F2F; }}
@@ -1504,6 +1507,11 @@ def build_index_html(all_posts):
           <img src="{p['image']}" alt="{p.get('image_alt', p['title'])}" loading="lazy" />
         </div>\n'''
         tag   = p.get("tag", "market")
+        # Thursday weekend weather outlook posts always file under Weather,
+        # whatever tag their meta.json carries, so the Weather pill stays
+        # complete as new outlooks publish.
+        if "weekend-weather-outlook" in p.get("slug", ""):
+            tag = "weather"
         badge = tag_badge_html(tag)
         cards += (
             f'      <a href="/blog/{p["slug"]}/" class="blog-card fade-in" data-tag="{tag}">\n'
@@ -1567,6 +1575,7 @@ def build_index_html(all_posts):
       <p class="blog-filter-label" id="blogFilterLabel">Filter by topic</p>
       <div class="blog-filter-bar" role="group" aria-labelledby="blogFilterLabel">
         <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Posts</button>
+        <button type="button" class="filter-btn" data-filter="weather" aria-pressed="false">Weather</button>
         <button type="button" class="filter-btn" data-filter="market" aria-pressed="false">Market</button>
         <button type="button" class="filter-btn" data-filter="land" aria-pressed="false">Land</button>
         <button type="button" class="filter-btn" data-filter="investment" aria-pressed="false">Investment &amp; STR</button>
