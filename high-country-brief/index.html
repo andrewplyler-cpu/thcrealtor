@@ -196,6 +196,11 @@
   .brief-form-note{min-height:22px;margin-top:10px;font-size:var(--text-sm);color:var(--color-text-muted)}
   .brief-form-error{display:none;margin-top:10px;font-size:var(--text-sm);color:#B3261E}
   .brief-success{display:none;margin-top:18px;padding:16px;border-radius:12px;background:var(--color-surface-offset);color:var(--color-text);line-height:1.6}
+
+  .brief-subscribe-top{margin-top:18px;border:1px solid var(--color-border);border-radius:20px;padding:20px 24px;background:var(--color-surface)}
+  .brief-subscribe-top h2{font-family:var(--font-display);font-size:var(--text-xl);font-weight:600;margin:0;color:var(--color-text)}
+  .brief-subscribe-top p{margin:8px 0 0;line-height:1.6;color:var(--color-text-muted)}
+  .brief-subscribe-top .brief-signup{margin-top:14px}
   .brief-archive{margin-top:18px;border:1px solid var(--color-border);border-radius:20px;padding:24px;background:var(--color-surface)}
   .brief-archive h2{font-family:var(--font-display);font-size:var(--text-xl);font-weight:600;margin:0;color:var(--color-text)}
   .brief-archive ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
@@ -257,6 +262,33 @@
         <span>4-minute read</span>
       </div>
     </header>
+
+
+    <section class="brief-subscribe-top" aria-labelledby="briefSubscribeTopTitle">
+      <h2 id="briefSubscribeTopTitle">Get the Brief by email every Sunday</h2>
+      <p>One concise email with the local changes worth knowing in Watauga, Avery, and Ashe counties.</p>
+      <form id='briefSignupFormTop' class='brief-signup-form' method='POST' name='guide-leads' data-netlify='true' netlify-honeypot='gp_website'>
+        <input type="hidden" name="form-name" value="guide-leads">
+        <input type="hidden" name="first_name" value="High Country">
+        <input type="hidden" name="last_name" value="Brief signup">
+        <input type="hidden" name="phone" value="">
+        <input type="hidden" name="guides" value="High Country Brief">
+        <input type="hidden" name="page_url" value="https://plyler.realtor/high-country-brief/">
+        <p style="display:none;" aria-hidden="true"><label>Leave this blank <input type="text" name="gp_website" tabindex="-1" autocomplete="off"></label></p>
+        <div class="brief-signup">
+          <div class="brief-field">
+            <label for="briefEmailTop">Email address</label>
+            <input type="email" id="briefEmailTop" name="email" autocomplete="email" required placeholder="you@example.com">
+          </div>
+          <button type="submit" id="briefSubmitTop">Subscribe</button>
+        </div>
+        <p class="brief-form-note">Your email goes to Andrew Plyler for Sunday Brief updates. No spam, and you can opt out anytime.</p>
+        <p class="brief-form-error" id="briefErrorTop" role="alert">Something went wrong. Please try again, or email <a href="mailto:aplyler@brri.net">aplyler@brri.net</a>.</p>
+      </form>
+      <div class="brief-success" id="briefSuccessTop" role="status">
+        <strong>You are on the list.</strong> Thanks for joining the High Country Brief. The next Sunday edition will arrive in your inbox.
+      </div>
+    </section>
 
     <p class="brief-intro"><strong>Not every headline.</strong> This is the short list of local developments that could affect property, access, housing supply, or quality of life, with the original reporting linked for the full story.</p>
 
@@ -510,27 +542,29 @@
   });
   applyFilter('all');
 
-  var form=document.getElementById('briefSignupForm');
-  var submit=document.getElementById('briefSubmit');
-  var error=document.getElementById('briefError');
-  var success=document.getElementById('briefSuccess');
-  form.addEventListener('submit',function(event){
-    event.preventDefault();
-    submit.disabled=true;
-    submit.textContent='Joining...';
-    error.style.display='none';
-    var body=new URLSearchParams(new FormData(form));
-    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()})
-      .then(function(response){
-        if(!response.ok) throw new Error('submit failed');
-        form.style.display='none';
-        success.style.display='block';
-      })
-      .catch(function(){
-        submit.disabled=false;
-        submit.textContent='Join the Brief';
-        error.style.display='block';
-      });
+  document.querySelectorAll('.brief-signup-form').forEach(function(form){
+    var submit=form.querySelector('button[type="submit"]');
+    var error=form.querySelector('.brief-form-error');
+    var success=form.parentElement.querySelector('.brief-success');
+    var buttonText=submit.textContent;
+    form.addEventListener('submit',function(event){
+      event.preventDefault();
+      submit.disabled=true;
+      submit.textContent='Joining...';
+      error.style.display='none';
+      var body=new URLSearchParams(new FormData(form));
+      fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()})
+        .then(function(response){
+          if(!response.ok) throw new Error('submit failed');
+          form.style.display='none';
+          success.style.display='block';
+        })
+        .catch(function(){
+          submit.disabled=false;
+          submit.textContent=buttonText;
+          error.style.display='block';
+        });
+    });
   });
 })();
 </script>
