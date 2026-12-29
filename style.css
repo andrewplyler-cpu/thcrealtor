@@ -238,8 +238,8 @@ a:hover {
   flex-shrink: 0;
 }
 .site-logo svg {
-  width: 40px;
-  height: 40px;
+  width: 58px;
+  height: auto;
 }
 .logo-text {
   display: flex;
@@ -341,7 +341,7 @@ a:hover {
     justify-content: center;
   }
   .logo-text { display: none; }
-  .site-logo svg { width: 36px; height: 36px; }
+  .site-logo svg { width: 50px; height: auto; }
 }
 
 /* ===================================================================
